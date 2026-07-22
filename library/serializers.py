@@ -15,6 +15,10 @@ class AuthorSerializer(serializers.ModelSerializer):
 
 # Book -> ModelSerializer?
 class BookSerializer(serializers.ModelSerializer):
+    
+    author = AuthorSerializer(read_only=True)
+    
+    
     class Meta:
         model = Book
         fields='__all__'
