@@ -68,10 +68,10 @@ class BookViewSet(viewsets.ModelViewSet):
     
     filter_backends= [DjangoFilterBackend, SearchFilter, OrderingFilter]
     
-    filterset_fields = ['category', 'language']
+    filterset_fields = ['category','category__name', 'language']
     
     
-    search_fields = ['title','@title','^title','=title',  'language', 'author__name']
+    search_fields = ['title','@title','^title','=title','category__name', 'language', 'author__name']
     
     ordering= ['-id']
 
