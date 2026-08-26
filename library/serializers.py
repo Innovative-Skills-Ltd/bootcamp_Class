@@ -24,6 +24,15 @@ class BookSerializer(serializers.ModelSerializer):
         write_only=True
     )
     
+    category = CategorySerializer(read_only=True)
+    category_id= serializers.PrimaryKeyRelatedField(
+        queryset=Category.objects.all(),
+        source='category',
+        write_only=True
+    )
+    
+    def get_book_info(self, obj):
+        return f"{obj.title} by {obj.author.name}"
     
     class Meta:
         model = Book
